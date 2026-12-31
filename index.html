@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#25674f"><meta name="description" content="Offline-first focus and follow-through. Set objectives, commit, work, review and realign."><title>Focus &amp; Follow-Through</title>
+<style>html{color-scheme:light dark;background:light-dark(#edf1eb,#111716)}body{margin:0;padding:16px;max-width:1100px;margin-inline:auto}button{cursor:pointer}button:disabled{cursor:not-allowed}@media(max-width:590px){body{padding:0}#ff-preview .ff-shell{border-radius:0;border:0}}</style><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
+<div id="ff-preview">
+  <style>
+    #ff-preview {color-scheme:light dark; --paper:light-dark(#f7f8f3,#171d1d);--panel:light-dark(#ffffff,#222a29);--ink:light-dark(#243634,#eff5f1);--quiet:light-dark(#62736c,#aabbb2);--line:light-dark(#dce5dc,#394641);--brand:light-dark(#25674f,#8fd2ac);--on-brand:light-dark(#fff,#14271b);--wash:light-dark(#e8f2e9,#263b30);--warm:light-dark(#fbf4e3,#3a3325);--warmink:light-dark(#805e18,#ebcc89);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);box-sizing:border-box}
+    #ff-preview *{box-sizing:border-box}
+    #ff-preview .ff-shell{display:grid;grid-template-columns:174px minmax(0,1fr);min-height:calc(100vh - 32px);background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+    #ff-preview aside{background:var(--panel);border-right:1px solid var(--line);padding:22px 12px;display:flex;flex-direction:column;gap:22px}
+    #ff-preview .ff-brand{font-size:21px;font-weight:750;letter-spacing:-.045em;line-height:1.05;display:flex;align-items:center;gap:9px;padding:0 5px}
+    #ff-preview .ff-mark{width:34px;height:34px;flex:none;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;border-radius:10px;font-size:19px}
+    #ff-preview .ff-nav{display:grid;gap:5px}
+    #ff-preview button, #ff-preview input, #ff-preview select, #ff-preview textarea{font:inherit;color:inherit}
+    #ff-preview button{display:inline-flex;gap:8px;align-items:center;justify-content:center;border:1px solid transparent;border-radius:9px;min-height:42px;padding:9px 13px;background:transparent;font-weight:600}
+    #ff-preview button:focus-visible,#ff-preview input:focus-visible,#ff-preview textarea:focus-visible,#ff-preview select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+    #ff-preview .ff-nav button{justify-content:flex-start;text-align:left;font-size:14px;font-weight:550;padding:11px 12px;color:var(--quiet)}
+    #ff-preview .ff-nav button[aria-current="page"]{color:var(--brand);background:var(--wash);font-weight:700}
+    #ff-preview .ff-nav button:hover,#ff-preview .ff-sub:hover{background:var(--wash)}
+    #ff-preview i[data-lucide],#ff-preview svg.lucide,#ff-preview .ff-icon{width:18px;height:18px;flex-shrink:0}
+    #ff-preview .ff-foot{margin-top:auto;color:var(--quiet);font-size:12px;padding:0 5px}
+    #ff-preview main{min-width:0;padding:28px clamp(16px,4vw,34px) 28px;display:flex;flex-direction:column;gap:19px}
+    #ff-preview h1,#ff-preview h2,#ff-preview h3,#ff-preview p{margin:0}
+    #ff-preview h1{font-size:clamp(25px,3.6vw,33px);line-height:1.12;font-weight:720;letter-spacing:-.045em}
+    #ff-preview h2{font-size:20px;letter-spacing:-.025em;line-height:1.25;font-weight:700}
+    #ff-preview h3{font-size:16px;line-height:1.25;font-weight:700}
+    #ff-preview .ff-small{font-size:13px;color:var(--quiet)}
+    #ff-preview .ff-eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:11px;color:var(--quiet);font-weight:700}
+    #ff-preview .ff-stack{display:grid;gap:13px}#ff-preview ul.ff-stack{margin:0;padding-left:22px;gap:7px}
+    #ff-preview .ff-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    #ff-preview .ff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #ff-preview .ff-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;display:grid;gap:14px;min-width:0}
+    #ff-preview .ff-lead{background:var(--wash);border:1px solid var(--line);border-radius:13px;padding:20px;display:grid;gap:16px}
+    #ff-preview .ff-rule{border-top:1px solid var(--line);padding-top:14px}
+    #ff-preview .ff-primary{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+    #ff-preview .ff-primary:hover{filter:brightness(.94)}
+    #ff-preview .ff-secondary{border-color:var(--line);background:var(--panel)}
+    #ff-preview .ff-sub{color:var(--brand);font-size:14px;padding:7px 9px}
+    #ff-preview .ff-primary:disabled{opacity:.5}
+    #ff-preview .ff-block{width:100%}
+    #ff-preview label.ff-field{display:grid;gap:6px;font-weight:650;font-size:14px}
+    #ff-preview label.ff-field small{font-weight:400;color:var(--quiet);font-size:12px}
+    #ff-preview input:not([type=checkbox]):not([type=radio]),#ff-preview textarea,#ff-preview select{width:100%;border:1px solid var(--line);background:var(--panel);padding:11px 12px;border-radius:8px;min-height:44px;font-weight:400;min-width:0}
+    #ff-preview textarea{min-height:76px;resize:vertical}
+    #ff-preview .ff-check{display:flex;align-items:flex-start;gap:10px;font-size:14px;padding:6px 0;min-height:40px;font-weight:500}
+    #ff-preview input[type=checkbox],#ff-preview input[type=radio]{accent-color:var(--brand);width:19px;height:19px;flex:none;margin:2px 0}
+    #ff-preview .ff-chips{display:flex;flex-wrap:wrap;gap:7px}
+    #ff-preview .ff-chip{font-size:13px;min-height:40px;border:1px solid var(--line);background:var(--panel)}
+    #ff-preview .ff-chip[aria-pressed=true]{border-color:var(--brand);background:var(--wash);color:var(--brand)}
+    #ff-preview .ff-tag{border-radius:999px;padding:4px 9px;font-size:12px;font-weight:650;color:var(--brand);background:var(--wash);white-space:nowrap}
+    #ff-preview .ff-notice{background:var(--warm);color:var(--warmink);border-radius:10px;padding:12px 14px;display:grid;gap:6px;font-size:14px}
+    #ff-preview .ff-notice button{color:inherit}
+    #ff-preview .ff-progress{height:9px;border-radius:12px;overflow:hidden;background:var(--line)}
+    #ff-preview .ff-progress>span{display:block;height:100%;background:var(--brand);border-radius:12px;transition:width .25s}
+    #ff-preview .ff-big{font-size:31px;font-weight:720;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+    #ff-preview .ff-timer{text-align:center;padding:20px 0;display:grid;justify-items:center;gap:12px}
+    #ff-preview .ff-time{font-size:clamp(46px,8vw,70px);font-weight:650;letter-spacing:-.06em;font-variant-numeric:tabular-nums;line-height:1}
+    #ff-preview .ff-good{color:var(--brand);font-weight:700;display:flex;align-items:center;gap:7px}
+    #ff-preview .ff-spark{display:inline-block;font-size:24px}
+    #ff-preview.ff-animate .ff-spark{animation:ff-bounce .85s ease-in-out 2}
+    @keyframes ff-bounce{0%{transform:scale(.7)}60%{transform:scale(1.17)}100%{transform:scale(1)}}
+    #ff-preview .ff-empty{padding:22px;text-align:center;color:var(--quiet)}
+    #ff-preview .ff-link{font-size:13px;text-decoration:underline;background:none;padding:6px}
+    #ff-preview .ff-header{display:grid;gap:5px}
+    #ff-preview .ff-badge{font-size:12px;color:var(--quiet);font-weight:500}
+    #ff-preview .ff-list-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 0;border-top:1px solid var(--line)}
+    #ff-preview .ff-list-row:first-child{border-top:none}
+    #ff-preview .ff-icon{display:inline-block;min-width:18px;text-align:center;font-weight:700;font-size:16px}
+    #ff-preview .ff-card,#ff-preview .ff-lead{overflow-wrap:anywhere}
+    #ff-preview .ff-notice .ff-icon{display:inline-block;color:var(--warmink)}
+    #ff-preview.ff-animate .ff-notice .ff-icon{animation:ff-wave .6s ease-in-out 3;transform-origin:bottom left}
+    @keyframes ff-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}
+    #ff-preview [hidden]{display:none!important}
+    #ff-preview .ff-field input,#ff-preview .ff-field textarea{max-width:100%}
+    #ff-preview .ff-checklist{display:grid;gap:4px;background:var(--paper);border-radius:9px;padding:10px}
+    #ff-preview .ff-alert{min-height:0;color:var(--quiet);font-size:13px}
+    @media(max-width:590px){#ff-preview .ff-shell{display:block;min-height:0}#ff-preview aside{padding:14px 12px 8px;border-right:none;border-bottom:1px solid var(--line);gap:10px}#ff-preview .ff-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}#ff-preview .ff-nav button{justify-content:center;padding:8px 4px;gap:5px;font-size:12px}#ff-preview .ff-nav i,#ff-preview .ff-nav svg{width:15px;height:15px}#ff-preview .ff-foot{display:none}#ff-preview main{padding:20px 13px;gap:15px}#ff-preview .ff-card,#ff-preview .ff-lead{padding:15px}#ff-preview .ff-grid{gap:8px}#ff-preview .ff-brand{font-size:20px}#ff-preview .ff-row{gap:8px}}
+    @media(max-width:365px){#ff-preview .ff-grid{grid-template-columns:1fr}#ff-preview .ff-nav button{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){#ff-preview *{animation:none!important;transition:none!important}}
+  </style>
+  <div class="ff-shell">
+    <aside>
+      <div class="ff-brand"><span class="ff-mark"><span class="ff-icon" aria-hidden="true">◈</span></span><span>Focus &<br>Follow-Through</span></div>
+      <nav class="ff-nav" aria-label="App navigation">
+        <button class="cursor-interaction" data-nav="home" aria-current="page"><span class="ff-icon" aria-hidden="true">⌂</span>Today</button>
+        <button class="cursor-interaction" data-nav="objectives"><span class="ff-icon" aria-hidden="true">◎</span>Objectives</button>
+        <button class="cursor-interaction" data-nav="focus"><span class="ff-icon" aria-hidden="true">◷</span>Focus</button>
+        <button class="cursor-interaction" data-nav="review"><span class="ff-icon" aria-hidden="true">☑</span>Check-in</button>
+        <button class="cursor-interaction" data-nav="progress"><span class="ff-icon" aria-hidden="true">▥</span>Progress</button>
+        <button type="button" class="cursor-interaction" data-nav="settings"><span class="ff-icon" aria-hidden="true">⚙</span>Settings</button>
+      <button type="button" class="cursor-interaction" data-nav="help"><span class="ff-icon" aria-hidden="true">?</span>How to Use</button></nav>
+      <button type="button" id="ff-install" class="ff-secondary" hidden><img src="./icon-192.png" width="20" height="20" alt="" style="border-radius:4px">Install app</button>
+      <div class="ff-foot"><span id="ff-storage-label">Opening local storage…</span><br>Version 1.5 Beta · Offline-first</div>
+    </aside>
+    <main id="ff-screen"><p>Opening your objectives…</p></main>
+  </div>
+  <dialog id="ff-install-dialog" aria-labelledby="ff-install-title" style="max-width:min(420px,calc(100% - 32px));border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--panel);color:var(--ink)">
+    <div class="ff-stack">
+      <div class="ff-row" style="justify-content:flex-start"><img src="./icon-192.png" width="44" height="44" alt="" style="border-radius:10px"><h2 id="ff-install-title">Install Focus &amp; Follow-Through</h2></div>
+      <p id="ff-install-instructions"></p>
+      <p class="ff-small">Export a backup first if you have records in another browser or the standalone HTML file. Open the installed app online once, then test it offline.</p>
+      <button type="button" id="ff-install-close" class="ff-primary">Done</button>
+    </div>
+  </dialog>
+  <script>
+
+(() => {
+const _Q1=document.getElementById('ff-preview'), _T1=_Q1.querySelector('#ff-screen');
+const _V=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const _b=86400000, _d=1, _c='focus-follow-through-v1';
+const _g1=()=>({goals:[],selected:null,nextId:1,sessions:[],reviews:[],revisions:[],prefs:{animation:true,sound:false,reminders:true},dismissed:{},reminderDismissed:{},backup:null});
+let _b2=_g1(),_n2='home',_G=null,_F=null,_v1=1,_W1=null,_O1=null,_Y='',_A=null,_e2='memory',_g2='',_f2='',_l1=false,_x1=Promise.resolve(),_k1='',_M1=null,_R=false,_W=null,_d2=false,_L=null,_K=false,_N=false,_M=false,_T={goals:new Set(),sessions:new Set(),reviews:new Set()},_U='',_Q='',_r=false,_h2=false,_j2=null,_I=false,_G1=false;
+const _a=q=>_T1.querySelector(q);
+const _z=t=>Number.isFinite(t)?new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'';
+const _m1=t=>{let d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const _a2=()=>Date.now();
+const _R1=(v,limit=20000)=>typeof v==='string'&&v.length<=limit;
+const _m=(v,min=0,max=1440)=>Number.isInteger(v)&&v>=min&&v<=max;
+const _q1=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const _p1=v=>{let m=String(v??'').trim().match(/^([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d(?:\.\d+)?)?$/);return m?m[1].padStart(2,'0')+':'+m[2]:''};
+const _l2=v=>Number.isFinite(v)&&v>=0&&v<8640000000000000;
+function _m2(x){
+if(!_q1(x)||x.format!=='focus-follow-through'||x.version!==_d||!_q1(x.data))throw Error('This is not a supported Focus & Follow-Through backup.');
+let d=JSON.parse(JSON.stringify(x.data));
+for(const k of ['goals','sessions','reviews','revisions'])if(!Array.isArray(d[k])||d[k].length>100000)throw Error('Invalid '+k+' records.');
+let ids=new Set();
+for(const g of d.goals){
+if(_q1(g))g.reminder=_p1(g.reminder);
+if(!_q1(g)||!_m(g.id,1,Number.MAX_SAFE_INTEGER)||ids.has(g.id)||!_R1(g.title)||!g.title.trim()||!_R1(g.why)||!_R1(g.action)||!_m(g.minutes,1)||!_m(g.days,1,3)||!['total','daily','both'].includes(g.mode)||!['active','paused','completed','archived'].includes(g.status)||!_l2(g.periodStart)||!_l2(g.nextReview)||!_R1(g.reminder||'',5)||!/^([01]\d|2[0-3]):[0-5]\d$|^$/.test(g.reminder||'')||(g.mode==='both'&&!_m(g.total,1)))throw Error('Invalid objective in backup.');
+ids.add(g.id);
+}
+if(d.selected!==null&&!ids.has(d.selected))throw Error('Invalid selected objective.');
+if(!_m(d.nextId,1,Number.MAX_SAFE_INTEGER)||[...ids].some(id=>id>=d.nextId))throw Error('Invalid objective identifiers.');
+for(const r of d.sessions)if(!_q1(r)||!ids.has(r.goal)||!_R1(r.action)||!_R1(r.title)||!_R1(r.why)||!_m(r.actual)||!_m(r.planned,1)||!['done','partial','not'].includes(r.status)||!_l2(r.at)||!_R1(r.note||''))throw Error('Invalid session record.');
+for(const r of d.reviews)if(!_q1(r)||!ids.has(r.goal)||!_l2(r.at)||!['done','unfinished','importance','reason','adjustment','title','why'].every(k=>_R1(r[k]||''))||!_m(r.planned,1,4320)||!_m(r.actual,0,1e9))throw Error('Invalid review record.');
+for(const r of d.revisions)if(!_q1(r)||!ids.has(r.goal)||!_l2(r.at)||!_R1(r.title)||!_R1(r.why)||!_R1(r.action)||!_m(r.minutes,1)||!_m(r.days,1,3)||!['total','daily','both'].includes(r.mode)||!_R1(r.change))throw Error('Invalid objective history.');
+if(!_q1(d.prefs)||!['animation','sound','reminders'].every(k=>typeof d.prefs[k]==='boolean')||!_q1(d.dismissed)||!_q1(d.reminderDismissed)||!(d.backup===null||_l2(d.backup)))throw Error('Invalid settings.');
+for(let [key,n] of Object.entries(d.dismissed))if(!_R1(key)||!_m(n,0,100000))throw Error('Invalid obstacle settings.');
+for(let [key,v] of Object.entries(d.reminderDismissed))if(!_R1(key)||!_R1(v,20))throw Error('Invalid reminder settings.');
+if(d.pendingDraft!==undefined&&d.pendingDraft!==null){let z=d.pendingDraft;if(!_q1(z)||!_q1(z.draft)||![1,2].includes(z.phase)||!(z.editId===null||ids.has(z.editId))||!['title','why','action'].every(k=>_R1(z.draft[k]||'')))d.pendingDraft=null;}
+let w=x.session;
+if(w!==null&&w!==undefined&&(!_q1(w)||!ids.has(w.goal)||!_R1(w.action)||!_R1(w.title)||!_R1(w.why)||!_R1(w.note||'')||!_m(w.planned,1)||typeof w.timed!=='boolean'||typeof w.running!=='boolean'||!_l2(w.started)||!_l2(w.elapsed)))throw Error('Invalid unfinished session.');
+return {data:JSON.parse(JSON.stringify(d)),session:w?JSON.parse(JSON.stringify(w)):null};
+}
+const _J=()=>({format:'focus-follow-through',version:_d,exportedAt:_a2(),data:_b2,session:_W1});
+function _r1(){return new Promise((resolve,reject)=>{let req=indexedDB.open(_c,1);req.onupgradeneeded=()=>req.result.createObjectStore('store');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Storage blocked'));});}
+function _e1(){return new Promise((resolve,reject)=>{const tx=_A.transaction('store','readonly'),q=tx.objectStore('store').get('snapshot');q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);tx.onabort=()=>reject(tx.error);});}
+function _f1(v,expected){return new Promise((resolve,reject)=>{const tx=_A.transaction('store','readwrite'),st=tx.objectStore('store'),q=st.get('snapshot');let conflict=false;q.onsuccess=()=>{if((q.result??null)!==expected){conflict=true;tx.abort();return}st.put(v,'snapshot')};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(Error(conflict?'Other window changed records': 'Storage transaction failed'));});}
+function _X1(){
+let l=_Q1.querySelector('#ff-storage-label'),note=_Q1.querySelector('#ff-storage-warning');
+if(l)l.textContent=(_g2||_f2)?'Storage needs attention':_e2==='indexeddb'?'Saved on this device':_e2==='localstorage'?'Local browser storage':'Temporary memory only';
+if(note){note.hidden=!(_g2||_f2);note.textContent=[_g2,_f2].filter(Boolean).join(' ')}
+}
+const _x=()=>JSON.stringify({data:_b2,session:_W1});
+let _i1='';
+function _u1(){
+if(!_l1||_d2)return Promise.resolve(false);
+let content=_x();if(content===_i1&&!_g2)return Promise.resolve(true);
+let snapshot=JSON.stringify(_J());
+try{_m2(JSON.parse(snapshot))}catch(e){_g2='Changes cannot be saved safely: '+e.message+' Export a backup before closing.';_X1();return Promise.resolve(false)}
+const write=async()=>{try{
+if(_e2==='indexeddb')await _f1(snapshot,_W);
+else if(_e2==='localstorage'){if(localStorage.getItem(_c)!==_W)throw Error('Other window changed records');localStorage.setItem(_c,snapshot)}else return false;
+_W=snapshot;_k1=snapshot;_i1=content;_g2='';_X1();return true
+}catch(e){_g2='Your changes could not be saved safely. Export a backup before closing. If another app window is open, close it and reopen this one.';_X1();return false}};
+if(_e2==='localstorage')return write();_x1=_x1.catch(()=>{}).then(write);return _x1;
+}
+async function _l(){
+let raw=null, fallback=null, found=false;
+try{fallback=localStorage.getItem(_c)}catch{}
+if(location.protocol!=='file:'){try{_A=await _r1();raw=await _e1();_e2='indexeddb';found=!!raw}catch{_f2='Primary browser storage is unavailable. Existing records may still be there. Keep your backup and do not assume your records were deleted.'}}
+if(_e2==='memory'){try{localStorage.setItem(_c+'-test','1');localStorage.removeItem(_c+'-test');_e2='localstorage';raw=fallback;found=!!raw}catch{}}
+if(_e2==='memory'){try{_A=await _r1();raw=await _e1();_e2='indexeddb';found=!!raw}catch{}}
+_W=raw??null;if(_e2==='indexeddb'&&raw&&fallback&&raw!==fallback)_f2='A different local-storage copy also exists. This app is using its primary stored records. Keep backups before switching storage modes.';
+if(!raw&&fallback&&_e2==='indexeddb')raw=fallback;
+if(raw){try{const v=_m2(JSON.parse(raw));_b2=v.data;_W1=v.session;_k1=raw;_i1=_x();if(_b2.pendingDraft){({draft:_F,phase:_v1,editId:_G}=_b2.pendingDraft)}if(_W1){if(_W1.running){_W1.elapsed=Math.min(_b,Math.max(0,_W1.elapsed+_a2()-_W1.started));_W1.running=false;_Y='Welcome back. Your session was recovered; correct the time when you finish.'}_n2='focus'}}catch(e){_d2=true;_g2='Saved records could not be read. They have NOT been erased or overwritten. Export any new work and restore a saved backup.'}}
+if(_e2==='memory'&&!_g2)_g2='Your browser has blocked local storage. The app works now, but records will be lost when closed. Export a backup or use a supported browser.';
+_l1=true;_H1();_X1();
+if(_e2==='indexeddb'&&fallback&&!found&&!_d2){_i1='';await _u1()}
+}
+function _Y1(g,change){_b2.revisions.push({goal:g.id,title:g.title,why:g.why,action:g.action,minutes:g.minutes,mode:g.mode,total:g.total||0,days:g.days,at:_a2(),change});}
+function _L1(g){g.periodStart=_a2();g.nextReview=g.periodStart+g.days*_b;}
+async function _Z1(){if(!_b2.prefs.sound)return 'Sound is turned off.';let ctx;try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return 'This browser does not support sound.';ctx=new C();if(ctx.state==='suspended')await ctx.resume();if(ctx.state!=='running'){ctx.close();return 'Sound is blocked by the browser.'}let o=ctx.createOscillator(),gain=ctx.createGain();o.type='sine';o.frequency.value=740;gain.gain.setValueAtTime(.10,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.28);o.connect(gain);gain.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.29);o.onended=()=>ctx.close();return 'Sound played (check your volume if you did not hear it).'}catch{try{ctx?.close()}catch{}return 'Sound could not play. Check browser and device sound settings.'}}
+function _E1(g){if(!g||g.status!=='active'||_W1||!_b2.prefs.reminders||!g.reminder)return false;let now=new Date(),[h,m]=g.reminder.split(':').map(Number);return now.getHours()*60+now.getMinutes()>=h*60+m&&_b2.reminderDismissed[g.id]!==_m1(_a2())&&!_b2.sessions.some(s=>s.goal===g.id&&_m1(s.at)===_m1(_a2()))}
+const _t1=g=>_b2.sessions.filter(s=>s.goal===g.id&&s.at>=g.periodStart);
+const _k2=g=>_t1(g).reduce((a,s)=>a+s.actual,0);
+const _w=g=>g.mode==='both'?g.total:g.mode==='daily'?g.minutes*g.days:g.minutes;
+const _P1=g=>_a2()>=g.nextReview?'Ready to check in':('Suggested check-in: '+_z(g.nextReview));
+async function _E(){let before=_b2.backup;_b2.backup=_a2();let data=JSON.stringify(_J(),null,2),snapshotContent=_x();try{let blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Focus_Backup_'+_m1(_a2())+'_'+new Date().toTimeString().slice(0,8).replace(/:/g,'')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);await _u1();_H1();let m=_a('#ff-backup-message');if(m)m.textContent='Backup download requested. Find the downloaded file and keep it somewhere safe.';return snapshotContent}catch(e){_b2.backup=before;let m=_a('#ff-backup-message');if(m)m.textContent='Could not create a backup. Try again.';return false}}
+async function _y1(file){if(!file)return;let m=_a('#ff-backup-message');_M1=null;try{if(file.size>50*1024*1024)throw Error('Backup is too large.');let raw=JSON.parse(await file.text()),v=_m2(raw);_M1=v;_H1();m=_a('#ff-backup-message');m.textContent='Ready to restore '+v.data.goals.length+' objectives, '+v.data.sessions.length+' sessions and '+v.data.reviews.length+' reviews. '+(_l2(raw.exportedAt)?'Backup date: '+_z(raw.exportedAt)+'.':'')+' Your current records will be replaced only if you confirm.';}catch(e){if(m)m.textContent='Cannot restore: '+(e.message||'Invalid file')+'. Existing records are unchanged.'}}
+async function _h(){if(!_M1)return;if(_R)_K1();if(!confirm('Replace all current objectives, sessions and reviews with this backup? Export your current data first if needed.'))return;let oldState=_b2,oldSession=_W1,oldLocked=_d2;_b2=_M1.data;_W1=_M1.session;_d2=false;if(_W1)_W1.running=false;
+if(_e2==='memory'){if(_A&&location.protocol!=='file:')_e2='indexeddb';else{try{localStorage.setItem(_c+'-test','1');localStorage.removeItem(_c+'-test');_e2='localstorage'}catch{}if(_e2==='memory'&&_A)_e2='indexeddb'}}
+let ok=await _u1();if(!ok){_b2=oldState;_W1=oldSession;_d2=oldLocked;_H1();let m=_a('#ff-backup-message');if(m)m.textContent='Restore could not be saved. Current records were not replaced.';return}_M1=null;_O1=null;_F=null;_v1=1;_G=null;if(_b2.pendingDraft)({draft:_F,phase:_v1,editId:_G}=_b2.pendingDraft);_Y='Your backup is restored.';_o1(_W1?'focus':'home')}
+const _P={goals:'Objectives',sessions:'Work sessions',reviews:'Check-ins'};
+const _O=['goals','sessions','reviews'];
+function _K1(){_R=false;_L=null;_K=false;_N=false;_M=false;_T={goals:new Set(),sessions:new Set(),reviews:new Set()};_U='';_Q=''}
+function _B(){
+const goals=new Set(_b2.goals.filter((g,i)=>_T.goals.has(i)).map(g=>g.id));
+const sessions=new Set(_b2.sessions.map((v,i)=>i).filter(i=>_T.sessions.has(i)||goals.has(_b2.sessions[i].goal)));
+const reviews=new Set(_b2.reviews.map((v,i)=>i).filter(i=>_T.reviews.has(i)||goals.has(_b2.reviews[i].goal)));
+const revisions=_b2.revisions.filter(r=>goals.has(r.goal)).length;
+return {goals,sessions,reviews,revisions,linkedSessions:[...sessions].filter(i=>!_T.sessions.has(i)).length,linkedReviews:[...reviews].filter(i=>!_T.reviews.has(i)).length,blocked:!!(_W1&&goals.has(_W1.goal)),draftRemoved:!!(_b2.pendingDraft&&goals.has(_b2.pendingDraft.editId)),total:goals.size+sessions.size+reviews.size};
+}
+function _C(){return JSON.stringify({goals:_b2.goals,sessions:_b2.sessions,reviews:_b2.reviews,revisions:_b2.revisions,session:_W1,pendingDraft:_b2.pendingDraft,selection:_O.map(k=>[..._T[k]].sort((a,b)=>a-b))})}
+function _p(){_U='';_N=false;_L=null;_K=false;_Q=''}
+function _V1(name,checked){if(_n2!=='settings'||!_R||_M||_r)return;let [prefix,k,id]=name.split(':');if(prefix!=='erase'||!_O.includes(k))return;if(id==='all')_T[k]=new Set(checked?_b2[k].map((_,i)=>i):[]);else{let i=Number(id);if(!Number.isInteger(i)||i<0||i>=_b2[k].length)return;checked?_T[k].add(i):_T[k].delete(i)}_p();_H1()}
+function _J1(mode){let plan=_B();if(_n2!=='settings'||!_R||_M||!plan.total||plan.blocked)return;_N=mode;_U=_C();_H1()}
+async function _j(){if(_n2!=='settings'||!_R||_M)return;let plan=_B();if(!plan.total||plan.blocked)return;_p();let signature=_C();_M=true;const ok=await _E();_M=false;if(_n2!=='settings'||!_R)return;if(ok&&signature===_C()){_L=ok;_N='backup';_U=signature;_Q='Backup download requested. Confirm the file is saved before deleting.'}else _Q='Backup could not be prepared for these selections. Try again, or cancel.';_H1()}
+const _D=p=>p.goals.size+' objective'+(p.goals.size===1?'':'s')+' · '+p.sessions.size+' work session'+(p.sessions.size===1?'':'s')+' · '+p.reviews.size+' check-in'+(p.reviews.size===1?'':'s');
+function _S(){if(!_R)return '';let p=_B();
+const linked=(k,i)=>k!=='goals'&&p.goals.has(_b2[k][i].goal);
+const description=(k,v)=>k==='goals'?v.title:k==='sessions'?_z(v.at)+' · '+v.title+' · '+v.action+' · '+_a1(v.actual):_z(v.at)+' · '+v.title+' · '+(v.done||v.unfinished||v.reason||'Check-in');
+const groups=_O.map(k=>{let n=_b2[k].length;let chosen=_T[k];return '<div class="ff-card"><h3>'+_P[k]+' ('+n+')</h3>'+(n?_o('erase:'+k+':all','Select all '+_P[k].toLowerCase(),chosen.size===n)+'<details '+(chosen.size?'open':'')+'><summary>Choose individual '+_P[k].toLowerCase()+'</summary><div class="ff-stack">'+_b2[k].map((v,i)=>'<label class="ff-check"><input type="checkbox" name="erase:'+k+':'+i+'" '+(chosen.has(i)||linked(k,i)?'checked ':'')+(linked(k,i)?'disabled ':'')+'><span>'+_V(description(k,v))+(linked(k,i)?' (linked to a selected objective)':'')+'</span></label>').join('')+'</div></details>':'<p class="ff-small">No records in this category.</p>')+'</div>'}).join('');
+return '<div class="ff-notice"><strong>Choose which records to delete</strong><p>Select any combination of objectives, work sessions and check-ins, or pick individual records. Nothing is deleted until you confirm.</p><p class="ff-small">Deleting an objective also deletes its related sessions, check-ins and objective history. Complete or pause the objective instead if you want to keep that history. Deleting only a work session or check-in leaves the objective in place and does not undo any changes to it.</p>'+groups+'<div class="ff-card"><strong>Selected for deletion: '+_D(p)+'</strong>'+(p.linkedSessions||p.linkedReviews?'<p>Includes '+p.linkedSessions+' linked work sessions and '+p.linkedReviews+' linked check-ins from selected objectives.</p>':'')+(p.revisions?'<p>'+p.revisions+' linked objective history entries will also be removed.</p>':'')+(p.draftRemoved?'<p>The unfinished edit for a selected objective will also be removed.</p>':'')+(p.blocked?'<p>Finish and save the current work session before deleting its objective.</p>':'')+'</div>'+(p.total&&!p.blocked?'<div class="ff-row">'+_n(_M?'Preparing backup…':'Backup &amp; delete','erase-backup','ff-secondary',_M?'disabled':'')+_n('Delete without backup','erase-without','ff-secondary',_M?'disabled':'')+'</div>':'')+(_Q?'<p role="status">'+_V(_Q)+'</p>':'')+(_N?'<div class="ff-card"><strong>Confirm permanent deletion</strong><p>'+_D(p)+' will be removed from this device. '+(_N==='without'?'You chose not to make a new backup. This cannot be undone without an earlier backup.':'The app cannot verify your download. Make sure the backup file is saved.')+'</p>'+(_N==='backup'?_o('eraseSaved','I have saved the backup file.',_K):'')+((_N==='without'||_K)?_n('Yes, permanently delete selected records','clear','ff-secondary'):'')+'</div>':'')+_n('Cancel','cancel-erase','ff-sub')+'</div>';
+}
+async function _q(){
+if(_n2!=='settings'||!_R||!_N||_M||_r||_U!==_C()||(_N==='backup'&&(!_K||!_L)))return;
+let p=_B();if(!p.total||p.blocked)return;
+_M=true;_r=true;let old=_b2;
+let n=JSON.parse(JSON.stringify(_b2));n.goals=n.goals.filter(g=>!p.goals.has(g.id));n.sessions=n.sessions.filter((v,i)=>!p.sessions.has(i));n.reviews=n.reviews.filter((v,i)=>!p.reviews.has(i));n.revisions=n.revisions.filter(v=>!p.goals.has(v.goal));
+if(p.goals.has(n.selected))n.selected=n.goals.find(g=>g.status==='active')?.id??null;
+if(p.draftRemoved)delete n.pendingDraft;
+for(const id of p.goals)delete n.reminderDismissed[id];
+let counts=Object.create(null);for(const v of n.reviews)if(v.reason)counts[v.reason]=(counts[v.reason]||0)+1;
+for(const k of Object.keys(n.dismissed)){if(!counts[k])delete n.dismissed[k];else if(n.dismissed[k]>counts[k])n.dismissed[k]=counts[k]}
+_b2=n;let ok=await _u1();_r=false;
+if(!ok){_b2=old;_K1();_H1();return}
+if(p.draftRemoved){_F=null;_G=null;_v1=1}if(p.goals.has(old.selected))_O1=null;_M1=null;_K1();_Y='Deleted '+_D(p)+'. Other records and settings are unchanged.';_H1();
+}
+function _X(){
+const lines=['FOCUS & FOLLOW-THROUGH — PROGRESS REPORT',new Date().toLocaleString(),''];
+for(const g of _b2.goals){lines.push('OBJECTIVE: '+g.title,'Why: '+g.why,'Next action: '+g.action,'Commitment: '+_u(g),'Status: '+g.status,'');
+for(const r of _b2.sessions.filter(x=>x.goal===g.id))lines.push('Work session — '+_z(r.at),'Action: '+r.action,'Time planned: '+_a1(r.planned)+' | Time spent: '+_a1(r.actual),'Result: '+({done:'Completed',partial:'Some progress',not:'Not completed'}[r.status]),...(r.note?['Note: '+r.note]:[]),'');
+for(const r of _b2.reviews.filter(x=>x.goal===g.id))lines.push('Check-in — '+_z(r.at),'Accomplished: '+(r.done||'Not recorded'),'Unfinished: '+(r.unfinished||'Not recorded'),'Importance: '+(r.importance||'Not selected'),'Obstacle: '+(r.reason||'None recorded'),'Adjustment: '+(r.adjustment||'None recorded'),'');
+}
+if(!_b2.goals.length)lines.push('No objectives recorded yet.');
+const a=document.createElement('a'),url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='Focus_Progress_'+_m1(_a2())+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+const _B1=['Ran out of time','Lost focus','Unexpected interruptions',"Didn't know where to start",'Forgot','Lost motivation','Commitment was too ambitious','Other'];
+const _f={'Ran out of time':'Consider a shorter commitment or a different time of day.','Lost focus':'Try a smaller action, shorter session or quieter environment.','Unexpected interruptions':'Try a different work window, or leave a note so you can return easily.', "Didn't know where to start":'Make the next action one concrete thing you can begin now.','Forgot':'Choose a visible cue or a reminder.','Lost motivation':'Revisit your WHY. Does the goal still matter to you?','Commitment was too ambitious':'Reduce the scope or time commitment, or divide it into smaller stages.','Other':'Consider what you can change about the action, time or approach.'};
+const _b1=()=>_b2.goals.find(g=>g.id===_b2.selected);
+const _e=()=>_b2.goals.filter(g=>g.status==='active');
+const _D1=()=>_b2.sessions.filter(s=>s.goal===_b2.selected);
+const _y=()=>{let counts=Object.create(null);_b2.reviews.forEach(r=>{if(r.reason)counts[r.reason]=(counts[r.reason]||0)+1});return counts};
+const _n1=n=>Math.max(0,Math.min(1440,Math.round(Number(n)||0)));
+const _a1=n=>n>=60?Math.floor(n/60)+'h '+(n%60?n%60+'m':''):n+' min';
+const _u=g=>g?_a1(g.minutes)+(g.mode==='daily'?' / day':g.mode==='both'?' / day, '+_a1(g.total||g.minutes*g.days)+' total':' over '+g.days+(g.days===1?' day':' days')):'';
+const _w1=g=>{if(!g)return 0;let today=_t1(g).filter(s=>_m1(s.at)===_m1(_a2())).reduce((a,s)=>a+s.actual,0),left=Math.max(0,_w(g)-_k2(g));return Math.max(1,g.mode==='daily'?Math.max(1,g.minutes-today):g.mode==='both'?Math.min(Math.max(1,g.minutes-today),Math.max(1,left)):Math.min(Math.max(1,left),Math.max(1,Math.ceil(g.minutes/g.days))))};
+const _n=(label,act,cls='ff-secondary',extra='')=>'<button type="button" class="cursor-interaction '+cls+'" data-action="'+act+'" '+extra+'>'+label+'</button>';
+const _d1=name=>'<span class="ff-icon" aria-hidden="true">'+({flag:"⚑",play:"▶",pause:"Ⅱ",plus:"+","arrow-right":"→",download:"↓",upload:"↑"}[name]||"·")+'</span>';
+const _c1=(title,subtitle='')=>'<div class="ff-header"><div class="ff-badge">Focus & Follow-Through · v1.5 Beta</div><h1>'+title+'</h1>'+(subtitle?'<p class="ff-small">'+subtitle+'</p>':'')+'</div>';
+const _Z=(name,label,val,type='text',helper='')=>'<label class="ff-field">'+label+(helper?'<small>'+helper+'</small>':'')+'<input name="'+name+'" type="'+type+'" value="'+_V(val)+'" '+(type==='number'?'min="0" max="1440" step="1"':'maxlength="20000"')+'></label>';
+const _i=(name,label,val,helper='')=>'<label class="ff-field">'+label+(helper?'<small>'+helper+'</small>':'')+'<textarea name="'+name+'">'+_V(val)+'</textarea></label>';
+const _U1=(name,label,val,options)=>'<label class="ff-field">'+label+'<select name="'+name+'">'+options.map(o=>{let pair=Array.isArray(o)?o:[o,o];return '<option value="'+_V(pair[0])+'" '+(val===pair[0]?'selected':'')+'>'+_V(pair[1])+'</option>'}).join('')+'</select></label>';
+const _o=(name,label,checked=false)=>'<label class="ff-check"><input name="'+name+'" type="checkbox" '+(checked?'checked':'')+'><span>'+label+'</span></label>';
+const _g=()=>{let pair=Object.entries(_y()).find(([r,n])=>n>=3&&Math.floor(Number(Object.hasOwn(_b2.dismissed,r)?_b2.dismissed[r]:0)/3)<Math.floor(n/3));if(!pair)return '';return '<div class="ff-notice"><div class="ff-row"><strong>'+_d1('flag')+' Pattern worth noticing</strong><span>'+pair[1]+' reviews</span></div><div>'+_V(pair[0])+' has come up repeatedly.</div><div>'+_V(Object.hasOwn(_f,pair[0])?_f[pair[0]]:'Consider a practical adjustment.')+'</div><div class="ff-row">'+_n('View patterns','nav-progress','ff-sub')+_n('Got it','dismiss','ff-sub','data-reason="'+_V(pair[0])+'"')+'</div></div>'};
+function _h1(){if(_F){_b2.pendingDraft={draft:{..._F},phase:_v1,editId:_G};_u1()}}
+function _o1(v){
+if(!_l1)return;
+if(_n2==='assess'){_z1();_h1()}
+if(_n2==='review')_A1();
+if(_n2==='settings'&&v!=='settings'){_K1();_I=false;_G1=false}
+if(v==='focus'&&_W1){_b2.selected=_W1.goal;_n2='focus';_H1();return}
+_n2=v;if(v==='review'&&_b1()&&!_O1)_k();_H1();
+}
+function _i2(target=null){if(_W1){_h2=true;_j2=target;_c2();_n2='finish';_H1();_u1();return}if(target!==null){let g=_b2.goals.find(x=>x.id===target);if(g){g.status='active';_b2.selected=g.id;_O1=null;_Y='Objective selected. Your previous work is saved.';_o1('focus');_u1();return}}_Y='Your objectives and recorded progress are saved. Choose another or start a new one.';_o1('objectives')}
+function _s1(id){
+if(!_l1)return;_Y='';
+if(_n2==='assess'){_z1();_h1()}
+if(_F&&_G===id){_n2='assess';_H1();return}
+if(_F&&!confirm('Replace your unfinished objective draft? Your saved objectives will not be changed.'))return;
+_G=id;let g=_b2.goals.find(x=>x.id===id);_F=g?{...g,checked:false}:{title:'',why:'',action:'',minutes:20,mode:'total',days:3,total:60,status:'active',reminder:'',checked:false};_v1=1;_n2='assess';_h1();_H1();
+}
+function _z1(){if(_n2!=='assess'||!_F)return;let form=_T1.querySelector('form');if(!form)return;const data=new FormData(form);for(let [k,v] of data){if(k==='minutes'||k==='days'||k==='total')_F[k]=Number(v);else if(!['checked','reminderHour','reminderMinute'].includes(k))_F[k]=v}if(data.get('reminderHour')!==null&&data.get('reminderHour')!==undefined)_F.reminder=data.get('reminderHour')?_p1(data.get('reminderHour')+':'+data.get('reminderMinute')):'';else _F.reminder=_p1(_F.reminder);let c=_T1.querySelector('[name=checked]');if(c)_F.checked=c.checked}
+function _N1(){if(_F){_n2='assess';_H1()}else _s1(null)}
+function _F1(g){let [h='',m='00']=(g.reminder||'').split(':');return '<div class="ff-stack"><h3>Optional start reminder</h3><p class="ff-small">Shown in the app when open or reopened. No background notifications.</p><div class="ff-grid">'+_U1('reminderHour','Hour',h,[['','Off'],...Array.from({length:24},(_,i)=>[String(i).padStart(2,'0'),(i%12||12)+' '+(i<12?'AM':'PM')])])+_U1('reminderMinute','Minute',m,Array.from({length:60},(_,i)=>String(i).padStart(2,'0')))+'</div></div>'}
+function _t(){if(!_W1)return;_c2();let s=_W1,actual=_n1(_H()/60000);_b2.sessions.push({goal:s.goal,planned:s.planned,action:s.action,title:s.title,why:s.why,actual,status:actual>0?'partial':'not',at:_a2(),note:s.note||''});_W1=null}
+function _v(){
+const g=_F;const similar=_b2.sessions.filter(s=>s.goal===_G&&s.actual>0).slice(-5);const typical=similar.length?Math.round(similar.reduce((a,s)=>a+s.actual,0)/similar.length):0;return _c1('Make a commitment','Step 2 of 2 · Choose what you will actually do.')+'<form class="ff-stack" id="ff-assess-form"><div class="ff-card"><div><div class="ff-eyebrow">Objective</div><h2>'+_V(g.title)+'</h2><p class="ff-small">'+_V(g.why)+'</p></div>'+_U1('mode','Commitment type',g.mode,[['total','Total over a review period'],['daily','Recurring daily time'],['both','Daily time and a total']])+'<div class="ff-chips" aria-label="Suggested time">'+[5,10,20,30,60].map(n=>_n(n+' min','preset','ff-chip','data-minutes="'+n+'" aria-pressed="'+(g.minutes===n)+'"')).join('')+'</div>'+_Z('minutes',g.mode==='total'?'Total time (minutes)':'Daily time (minutes)',g.minutes,'number','Choose your own amount.')+(typical?'<p class="ff-small">Your last '+similar.length+' recorded work sessions averaged '+_a1(typical)+'. Consider a similar amount for one session.</p>':'')+(g.mode==='both'?_Z('total','Total for review period (minutes)',g.total||g.minutes*g.days,'number'):'')+_U1('days','Suggested review in',String(g.days),[['1','1 day'],['2','2 days'],['3','3 days']])+_F1(g)+'</div><div class="ff-card"><h3>Quick overreach check</h3><p class="ff-small">Have I allowed for other responsibilities and interruptions? Is the scope realistic? Would a smaller first step help?</p>'+_o('checked','I have considered whether this commitment is realistic.',g.checked)+'<p class="ff-small">You can adjust your time and objective whenever needed. Start smaller if unsure.</p></div>'+(_W1?'<div class="ff-notice">Saving a new direction closes your unfinished session and records its elapsed time and note. You can also finish the session first.</div>':'')+'<div class="ff-row">'+_n('Back','assess-back')+'<button class="ff-primary cursor-interaction" type="submit">Save objective '+_d1('arrow-right')+'</button></div>'+'<button type="submit" value="switch" class="ff-secondary cursor-interaction">Save objective &amp; choose another</button>'+'<div class="ff-alert" role="status"></div></form>';
+}
+function _H1(){
+_Q1.classList.toggle('ff-animate',_b2.prefs.animation);
+_Q1.querySelectorAll('[data-nav]').forEach(b=>{let on=b.dataset.nav===(_n2==='assess'?'objectives':_n2);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+let g=_b1(),html='';
+if(_n2==='home'){
+const done=g?_k2(g):0,plannedTotal=g?_w(g):0,allTime=_D1().reduce((a,s)=>a+s.actual,0),completed=_D1().filter(s=>s.status==='done').length,lastSession=_D1().slice(-1)[0];
+html=_c1(g?'Ready to make headway?':_b2.goals.length?'Ready for your next step?':'Welcome to Focus & Follow-Through',g?'Focus on what matters. Start where you are.':'Start with something that matters to you.')+
+(_F&&g?'<div class="ff-notice">You have an unfinished objective. '+_n('Continue editing','resume-draft','ff-sub')+'</div>':'')+
+(g?'<section class="ff-lead"><div class="ff-row"><div class="ff-eyebrow">Current objective</div><span class="ff-tag">Active</span></div><h2>'+_V(g.title)+'</h2><div><div class="ff-eyebrow">Your WHY</div><p>'+_V(g.why)+'</p></div><div class="ff-rule"><div class="ff-eyebrow">Next manageable action</div><h3>'+_V(g.action||'Choose one small action')+'</h3><p class="ff-small">You can change this text at any time.</p><p class="ff-small">Commitment: '+_V(_u(g))+'</p></div><div class="ff-row">'+_n(_d1('play')+(_W1?' Resume session':' Start working'),'nav-focus','ff-primary')+_n('Change objective or next action','edit-current','ff-sub')+_n('Save & switch objective','switch-objective','ff-secondary')+'</div></section>':(_F?'<div class="ff-card"><h2>Continue where you left off</h2><p>Your unfinished objective has been saved as a draft.</p>'+_n('Continue editing','resume-draft','ff-primary')+'</div>':_b2.goals.length?'<div class="ff-card"><h2>Choose what to work on next</h2><p>Your saved objectives and progress are still available. Select or reactivate an objective when you are ready.</p>'+_n('Go to Objectives','nav-objectives','ff-primary')+'</div>':'<div class="ff-lead"><h2>What would you like to accomplish?</h2><p>Choose a goal that matters to you, why it matters, and one small action. Decide how much time you will spend.</p>'+_n('Create an objective','new','ff-primary')+'<p class="ff-small">Then use Focus to work on it and Check-in to see how things are going.</p></div>'))+
+(g?'<div class="ff-card"><div class="ff-row"><h3>Current review period</h3>'+_n('View history','nav-progress','ff-sub')+'</div><div class="ff-grid"><div><div class="ff-big">'+_a1(done)+'</div><p class="ff-small">Time recorded</p></div><div><div class="ff-big">'+_a1(plannedTotal)+'</div><p class="ff-small">Current period commitment</p></div></div><div class="ff-progress" role="progressbar" aria-label="Recorded time compared with planned time" aria-valuenow="'+(plannedTotal?Math.min(100,Math.round(done/plannedTotal*100)):0)+'"><span style="width:'+(plannedTotal?Math.min(100,done/plannedTotal*100):0)+'%"></span></div><div class="ff-row"><p class="ff-small" id="ff-review-label">'+_V(_P1(g))+' · review anytime</p>'+_n('Check in now','nav-review')+'</div>'+(lastSession?'<p class="ff-small"><strong>Last session saved:</strong> '+_V(_z(lastSession.at))+' · '+_a1(lastSession.actual)+' · '+({done:'Action completed',partial:'Some progress',not:'Not completed'}[lastSession.status])+'. This objective remains active until you complete it under Objectives.</p>':'')+'<p class="ff-small">All recorded work on this objective: '+_a1(allTime)+' · '+completed+' completed action'+(completed===1?'':'s')+'</p></div>':'')+_g()+
+(_b2.goals.length?'<div class="ff-row"><h3>Other objectives</h3>'+_n(_d1('plus')+' Add objective','new','ff-sub')+'</div>':'')+
+_e().filter(x=>x.id!==_b2.selected).map(x=>'<div class="ff-card"><div class="ff-row"><div><h3>'+_V(x.title)+'</h3><p class="ff-small">'+_V(_u(x))+'</p></div>'+_n('Select','select-goal','ff-secondary','data-id="'+x.id+'"')+'</div></div>').join('');
+}else if(_n2==='objectives'){
+html=_c1('My objectives','Each objective is saved automatically. Choose another, create a new one, or mark the entire objective complete.')+
+(_b2.goals.length?'<div class="ff-row">'+_n(_d1('plus')+' New objective','new','ff-primary')+(_F?_n('Continue editing draft','resume-draft','ff-secondary'):'')+'</div>':'<div class="ff-card"><h2>Your objectives will appear here</h2><p>Use this page to keep your goals together. You can edit, pause, switch between or complete them without losing your recorded progress.</p><div class="ff-row">'+(_F?_n('Continue editing draft','resume-draft','ff-primary')+_n(_d1('plus')+' New objective','new','ff-secondary'):_n(_d1('plus')+' New objective','new','ff-primary'))+'</div></div>')+_b2.goals.map(x=>'<div class="ff-card"><div class="ff-row"><h2>'+_V(x.title)+'</h2><span class="ff-tag">'+(x.id===_b2.selected?'Selected':x.status==='active'?'Active':_V(x.status))+'</span></div><p>'+_V(x.why)+'</p><p class="ff-small">Next: '+_V(x.action||'Not chosen')+' · '+_V(_u(x))+'</p><div class="ff-row">'+_n('Focus on this','select-focus','ff-primary','data-id="'+x.id+'"')+_n('Edit','edit','ff-secondary','data-id="'+x.id+'"')+_n(x.status==='active'?'Pause':'Reactivate','toggle-goal','ff-sub','data-id="'+x.id+'"')+(x.status==='active'||x.status==='paused'?_n('Complete objective','complete-goal','ff-sub','data-id="'+x.id+'"'):'')+'</div></div>').join('');
+}else if(_n2==='assess'){
+if(_v1===2) html=_v();
+else html=_c1(_G?'Change direction':'What matters to you?','Step 1 of 2 · Start with something meaningful.')+
+'<form id="ff-assess-form" class="ff-stack"><div class="ff-card">'+_Z('title','What do you want to accomplish?',_F.title)+_i('why','WHY is this important to you?',_F.why)+_Z('action','What is one manageable next action?',_F.action,'text','Something small you can start now. You can edit or replace this text at any time.')+
+'<details><summary class="cursor-interaction" style="color:var(--brand);font-weight:650">I need help choosing a next action</summary><div class="ff-stack" style="margin-top:10px"><p class="ff-small">Does it move you toward your goal? Is it specific, small enough, and possible to start now?</p><div class="ff-chips">'+['Gather one thing I need','Write a rough first draft','Practise one small part','Ask one useful question','Work for just five minutes'].map(x=>_n(_V(x),'suggest','ff-chip','data-text="'+_V(x)+'"')).join('')+'</div><p class="ff-small">Choose a suggestion and make it your own.</p></div></details></div><div class="ff-row">'+_n('Save draft & choose another','nav-objectives')+'<button type="submit" class="ff-primary cursor-interaction">Choose time commitment '+_d1('arrow-right')+'</button></div><div class="ff-alert" role="alert"></div></form>';
+}else if(_n2==='focus'){
+if(!g){html=_c1('Focus','Turn your intention into action.')+'<div class="ff-card"><h2>Make time for what matters</h2><p>When you have an active objective, this is where you work on your next manageable action.</p><ul class="ff-stack"><li>Choose how much time you will work.</li><li>Use the timer if you like, or work without one.</li><li>Finish the session and record what you accomplished.</li></ul><p class="ff-small">'+(_F?'Your objective draft is saved. Complete it before starting a session.':_b2.goals.length?'Select an active objective to start working.':'Start by choosing an objective on Today.')+'</p>'+_n(_F?'Continue objective draft':_b2.goals.length?'Go to Objectives':'Go to Today',_F?'resume-draft':_b2.goals.length?'nav-objectives':'nav-home','ff-primary')+'</div>'}
+else if(!_W1){
+html=_c1('Make a start','One thing at a time, for as long as you choose.')+'<div class="ff-lead"><div class="ff-eyebrow">Your objective</div><h2>'+_V(g.title)+'</h2><div><div class="ff-eyebrow">WHY</div><p>'+_V(g.why)+'</p></div><div class="ff-rule"><div class="ff-eyebrow">Focus on this</div><h3>'+_V(g.action)+'</h3><p class="ff-small">You can change the next action below.</p></div></div><form id="ff-focus-form" class="ff-card">'+_Z('duration','Time for this session (minutes)',_w1(g),'number','Change this to suit today.')+_o('confirm','This is what I intend to work on.',false)+'<div class="ff-stack"><h3>How would you like to work?</h3><label class="ff-check"><input type="radio" name="timed" value="yes" checked> <span>Use a timer — see time spent while working</span></label><label class="ff-check"><input type="radio" name="timed" value="no"> <span>Work without a timer — enter your time when finished</span></label></div>'+'<button class="ff-primary cursor-interaction" type="submit">'+_d1('play')+' Start now</button><div class="ff-alert" role="alert"></div></form>'+_n('Change objective or next action','edit-current','ff-sub')+_n('Save & switch objective','switch-objective','ff-secondary');
+}else{
+const s=_W1;let sg=_b2.goals.find(x=>x.id===s.goal)||g;
+html=_c1('Your focus session',s.running?'You are working on your chosen action.':'You can resume or finish when you are ready.')+'<div class="ff-lead"><div class="ff-eyebrow">'+_V(s.title||sg.title)+'</div><h2>'+_V(s.action)+'</h2><p>'+_V(s.why||sg.why)+'</p></div><div class="ff-card"><div class="ff-timer"><div class="ff-small">'+(s.timed?'Elapsed time':'Untimed session')+'</div><div class="ff-time" id="ff-clock">'+(s.timed?_s():'In progress')+'</div><div class="ff-small">Committed: '+_a1(s.planned)+'</div><p id="ff-timer-target" class="ff-small" aria-live="polite">'+(s.timed&&_H()>=s.planned*60000?'You reached your intended time. Continue or finish when ready.':'')+'</p><div class="ff-row">'+_n(_d1(s.running?'pause':'play')+' '+(s.running?'Pause':'Resume'),'pause')+_n('Finish session','finish','ff-primary')+'</div></div>'+_i('returnNote','Session note (optional)',s.note||'','If interrupted, write where you left off, or add any useful note.')+'<p class="ff-small">You can return to the same action without re-planning.</p>'+_n('Save session & switch objective','switch-objective','ff-secondary')+'</div>';
+}
+}else if(_n2==='finish'){
+let s=_W1; if(!s){_o1('focus');return}
+html=_c1('How did it go?','Finishing a work session does not finish the entire objective.')+'<div class="ff-good"><span class="ff-spark">✦</span> Good work showing up.</div><form id="ff-finish-form" class="ff-card"><h2>'+_V(s.action)+'</h2>'+_Z('actual','Actual time spent (minutes)',s.actual??_n1(_H()/60000),'number','Enter or correct the minutes you actually worked.')+_i('finishNote','Session note (optional)',s.note||'')+
+'<div class="ff-stack"><h3>Did you accomplish this action?</h3>'+['done','partial','not'].map((v,i)=>'<label class="ff-check"><input type="radio" name="status" value="'+v+'" '+(i===1?'checked':'')+'><span>'+['Yes, completed','Made some progress','Not this time'][i]+'</span></label>').join('')+'</div><p class="ff-small">Your session is recorded when you save. The objective stays active until you mark it complete under Objectives. Choose another action if you are ready.</p>'+(_h2?_n('Save session & choose another objective','save-session-switch','ff-primary'):'<button type="submit" class="ff-primary cursor-interaction">Save session & check in</button>')+_n('Save session only','save-session','ff-secondary')+(!_h2?_n('Save session & choose another objective','save-session-switch','ff-secondary'):'')+'</form>';
+}else if(_n2==='review'){
+if(!g){html=_c1('Check-In','Notice your progress and adjust your plan.')+'<div class="ff-card"><h2>See what worked and what needs to change</h2><p>Check in whenever you need to, and try not to wait more than three days. You do not need to finish a work session first.</p><ul class="ff-stack"><li>What did you accomplish?</li><li>What got in your way?</li><li>What would help you move forward?</li></ul><p class="ff-small">'+(_F?'Your draft is saved. Complete your objective to begin checking in.':_b2.goals.length?'Select an active objective to review.':'Once you have saved an objective, you can check in here.')+'</p>'+_n(_F?'Continue objective draft':_b2.goals.length?'Go to Objectives':'Go to Today',_F?'resume-draft':_b2.goals.length?'nav-objectives':'nav-home','ff-primary')+'</div>'}
+else{
+let r=_O1||{}, last=_D1().slice(-1)[0],allReasons=[...new Set([..._B1,...Object.keys(_y())])];
+html=_c1('Check in','Review any time. What worked, and what needs adjusting?')+'<div class="ff-lead"><h2>'+_V(g.title)+'</h2><p>'+_V(g.why)+'</p><p class="ff-small">Current action: '+_V(g.action)+'</p>'+(last?'<p class="ff-small">Last session: '+_a1(last.actual)+' recorded / '+_a1(last.planned)+' committed.</p>':'')+'</div><form id="ff-review-form" class="ff-stack"><div class="ff-card">'+_o('actionComplete','I completed the current manageable action.',r.done===g.action)+_i('done','What did you accomplish?',r.done||'')+_i('unfinished',"What didn't you accomplish?",r.unfinished||'')+_U1('importance','How important is the unfinished item?',r.importance||'',[['','Choose if relevant'],'Somewhat important','Very important','Essential','No longer important'])+
+_U1('reason','What got in the way?',r.reason||'',[['','Nothing / prefer not to say'],...allReasons.map(x=>[x,x+(_y()[x]?' · '+_y()[x]+' previous review'+(_y()[x]>1?'s':''):'')])])+
+(r.reason==='Other'?_Z('custom','Your reason',r.custom||''):'')+
+(r.reason?'<div class="ff-notice"><strong>Something to try</strong><p>'+_V(Object.hasOwn(_f,r.reason)?_f[r.reason]:'Consider one small change that could help.')+'</p></div>':'')+'</div>'+
+'<div class="ff-card"><h3>Realign</h3>'+_Z('action','Next manageable action',r.action??g.action,'text','You can edit or replace this text at any time.')+_Z('minutes','Updated time commitment (minutes)',r.minutes??g.minutes,'number',g.mode==='total'?'Total across the review period.':'Time per day.')+(g.mode==='both'?_Z('total','Updated total for the review period (minutes)',r.total??g.total,'number'):'')+_U1('days','Next suggested check-in',String(r.days??g.days),[['1','1 day'],['2','2 days'],['3','3 days']])+_i('adjustment','What will you change? (optional)',r.adjustment||'')+_o('direction','I want to change the objective itself.',r.direction)+'</div><button type="submit" class="ff-primary cursor-interaction">Save review & continue '+_d1('arrow-right')+'</button><div class="ff-alert" role="alert"></div></form>';
+}
+}else if(_n2==='progress'){
+let ss=_b2.sessions,mins=ss.reduce((a,s)=>a+s.actual,0),total=ss.reduce((a,s)=>a+s.planned,0),counts=_y();
+html=_c1('Your progress','Notice what works for you, without a score or a streak.')+_n('Export readable progress report','report','ff-secondary')+_g()+'<div class="ff-card"><h2>Effort and outcomes</h2><div class="ff-grid"><div><div class="ff-big">'+_a1(mins)+'</div><p class="ff-small">'+_a1(total)+' planned in work sessions</p></div><div><div class="ff-big">'+ss.filter(s=>s.status==='done').length+' of '+ss.length+'</div><p class="ff-small">Actions completed</p></div></div><div class="ff-progress" role="progressbar" aria-label="Recorded time compared with planned time"><span style="width:'+(total?Math.min(100,mins/total*100):0)+'%"></span></div></div><div class="ff-card"><h2>Recurring obstacles</h2><p class="ff-small">Reasons you reported in reviews. A cue appears after three occurrences.</p>'+(Object.keys(counts).length?'':'<p class="ff-small">No reported obstacles yet.</p>')+Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([r,n])=>'<div class="ff-rule ff-stack" style="gap:7px"><div class="ff-row"><strong>'+_V(r)+'</strong><span class="ff-tag">'+n+' review'+(n===1?'':'s')+'</span></div><div class="ff-progress"><span style="width:'+Math.min(100,n/Math.max(1,_b2.reviews.length)*100)+'%"></span></div><p class="ff-small">'+_V(Object.hasOwn(_f,r)?_f[r]:'Consider a practical adjustment.')+'</p></div>').join('')+'</div><div class="ff-card"><h2>Work history</h2>'+(ss.length?'':'<p class="ff-small">Your completed work sessions will appear here.</p>')+ss.slice().reverse().map(s=>'<div class="ff-list-row"><div><h3>'+_V(s.action)+'</h3><p class="ff-small">'+_V(_z(s.at))+' · '+_V(s.title)+' · '+_a1(s.actual)+' of '+_a1(s.planned)+'</p>'+(s.note?'<p class="ff-small">Return note: '+_V(s.note)+'</p>':'')+'</div><span class="ff-tag">'+({done:'Completed',partial:'Some progress',not:'Not completed'}[s.status])+'</span></div>').join('')+'</div><div class="ff-card"><h2>Review history</h2>'+(_b2.reviews.length?'':'<p class="ff-small">Your check-ins will appear here.</p>')+_b2.reviews.slice().reverse().map(r=>'<div class="ff-list-row"><div><h3>'+_V(r.done||'Reviewed objective')+'</h3><p class="ff-small">'+_V(_z(r.at))+' · '+_V(r.title)+' · '+_a1(r.actual)+' of '+_a1(r.planned)+' committed'+(r.reason?' · '+_V(r.reason):'')+'</p>'+(r.unfinished?'<p class="ff-small">Unfinished: '+_V(r.unfinished)+' '+_V(r.importance||'')+'</p>':'')+(r.adjustment?'<p class="ff-small">Adjustment: '+_V(r.adjustment)+'</p>':'')+'</div></div>').join('')+'</div>';
+}else if(_n2==='settings'){
+html=_c1('Settings','Choose the experience that suits you.')+'<div class="ff-card"><h2>Sound, encouragement & reminders</h2>'+_o('animation','Small celebratory animations',_b2.prefs.animation)+_o('sound','Encouragement sound — turn on or off',_b2.prefs.sound)+_o('reminders','In-app reminder prompts',_b2.prefs.reminders)+'<p class="ff-small">Check the sound box to turn the sound on. Uncheck it to turn sound off. Encouragement appears after saving work. Set a reminder time when editing an objective. Reminders appear while the app is open or reopened, once due, until you dismiss them or record a session that day. They cannot appear while the app is closed.</p><div class="ff-row">'+_n('Test encouragement','test-encouragement','ff-secondary')+_n('Preview reminder','preview-reminder','ff-secondary')+'</div><div id="ff-encouragement-preview" role="status" class="ff-small"></div></div><div class="ff-card"><h2>Backup & restore</h2><p>Your records stay in this browser on this device. Export a dated file, then save or copy it to your thumb drive.</p><p class="ff-small">'+(_b2.backup?'Last backup download requested: '+_V(_z(_b2.backup)):'No backup exported yet.')+'</p><div class="ff-row">'+_n(_d1('download')+' Export backup','backup','ff-primary')+_n(_d1('upload')+' Choose backup to restore','restore')+'</div><input type="file" id="ff-file" accept=".json,application/json" hidden><div id="ff-backup-message" role="status" class="ff-small">'+(_M1?'Backup selected. Review the counts before restoring.':'Backup files are not encrypted; keep them private.')+'</div>'+(_M1?'<div class="ff-notice"><strong>'+_M1.data.goals.length+' objectives · '+_M1.data.sessions.length+' sessions · '+_M1.data.reviews.length+' reviews</strong><p>Restoring replaces current records.</p><div class="ff-row">'+_n('Confirm restore','confirm-restore','ff-primary')+_n('Cancel','cancel-restore')+'</div></div>':'')+'</div><div class="ff-card"><h2>Local storage</h2><p class="ff-small" id="ff-storage-detail">'+(_e2==='indexeddb'?'IndexedDB is available.':_e2==='localstorage'?'Browser local storage is available.':'Persistent storage is unavailable.')+' Clearing browser data, using a different browser or moving the local HTML file may make records unavailable. Keep backups.</p><p class="ff-small" id="ff-offline-detail"></p>'+_n('Manage record deletion','open-erase','ff-sub')+_S()+'</div>';
+}else if(_n2==='help'){
+html=_c1('How to Use','Start small. You can change your plan whenever you need.')+'<div class="ff-card"><h2>1. Choose what matters</h2><p>Write what you want to do and why it matters. Pick one small action you can start today.</p><h2>2. Choose your time</h2><p>Decide how many minutes you WILL spend. Pick a number that fits your day. Start small if you are unsure.</p><h2>3. Do your work</h2><p>Open Focus. Use a timer if you like, or work without one. When you finish, record what you did and how long you worked.</p><h2>4. Check in</h2><p>Check in any time, and try not to wait more than three days. What did you do? What did not get done? What got in the way?</p><h2>5. Change your plan</h2><p>If the plan is too hard, make it smaller. Change your action or direction. When you save a session, your objective stays active. To work on something else, choose Save &amp; switch objective. To finish the whole objective, open Objectives and choose Complete objective. Nothing is erased.</p><h2>6. Keep your work safe</h2><p>Go to Settings and export a backup often. Save that file somewhere safe. Your work stays on this device. If you want a readable record, use Export readable progress report on Progress.</p><p class="ff-small">To remove records, open Manage record deletion in Settings. Choose objectives, work sessions, check-ins or any combination. You may back up first or delete without a backup. Always check the final confirmation. Turn sound on or off in Settings. Working patterns are calculated from saved work sessions. Reminders appear inside the app, not while the app is closed. You do not need internet after the app is cached.</p></div>'+_n('Back to Today','nav-home','ff-primary');
+}
+_T1.innerHTML=(_Y?'<div class="ff-good" role="status"><span class="ff-spark" aria-hidden="true">✦</span>'+_V(_Y)+'</div>':'')+html;
+const reminder=document.createElement('div');reminder.id='ff-reminder-banner';reminder.className='ff-notice';reminder.setAttribute('role','status');reminder.hidden=true;_T1.prepend(reminder);_C1();
+const w=document.createElement('div');w.id='ff-storage-warning';w.className='ff-notice';w.setAttribute('role','alert');w.hidden=true;_T1.prepend(w);_X1();
+const detail=_a('#ff-offline-detail');if(detail)detail.textContent=location.protocol==='file:'?'This self-contained file needs no internet.':navigator.serviceWorker?.controller?'Offline app files are cached.':'Offline installation is not yet confirmed. Open online once, then check again.';
+if(_n2==='progress')_I1();
+}
+function _C1(){const el=_a('#ff-reminder-banner');if(!el)return;let g=_b1(),due=_E1(g),preview=_G1&&_n2==='settings';let html=preview?'<strong>Example reminder</strong><p>Time to take one small step toward your objective.</p>'+_n('Close preview','hide-reminder-preview','ff-sub'):due?'<strong>Ready to begin?</strong><p>'+_V(g.title)+' · Your chosen start time was '+_V(g.reminder)+'.</p><div class="ff-row">'+_n('Start now','nav-focus','ff-sub')+_n('Dismiss today','dismiss-reminder','ff-sub')+'</div>':'';if(el.innerHTML!==html)el.innerHTML=html;el.hidden=!html}
+function _I1(){
+let node=document.createElement('section');node.className='ff-card';
+const groups=[['Up to 20 min',_b2.sessions.filter(s=>s.planned<=20)],['Over 20 min',_b2.sessions.filter(s=>s.planned>20)]];
+let eligible=groups.every(([_,a])=>a.length>=5);
+let lines=eligible?groups.map(([label,a])=>'<div class="ff-list-row"><span>'+label+'</span><strong>'+a.filter(s=>s.actual>=s.planned).length+' of '+a.length+' time commitments met</strong></div>').join(''):'<p class="ff-small">After at least five sessions in each time range, compare how often you meet shorter and longer time commitments.</p>';
+node.innerHTML='<h2>Personal working patterns</h2><p class="ff-small">No extra logging is needed. This is calculated from the time you record when you save work sessions on the Focus screen.</p>'+lines+'<p class="ff-small">These are descriptive observations, not causes or productivity ratings.</p>';
+_T1.append(node);
+if(_b2.revisions.length){let history=document.createElement('section');history.className='ff-card';history.innerHTML='<h2>Previous objectives and commitments</h2>'+_b2.revisions.slice().reverse().map(r=>'<div class="ff-list-row"><div><h3>'+_V(r.title)+'</h3><p class="ff-small">'+_V(_z(r.at))+' · '+_V(r.change)+'</p><p>'+_V(r.why)+'</p><p class="ff-small">'+_V(r.action)+' · '+_V(_u(r))+'</p></div></div>').join('');_T1.append(history)}
+}
+function _H(){if(!_W1)return 0;return Math.min(_b,Math.max(0,_W1.elapsed+(_W1.running?Date.now()-_W1.started:0)))}
+function _s(){let sec=Math.floor(_H()/1000);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function _k(last){let g=_b1();_O1={done:last?.status==='done'?last.action:'',unfinished:last&&last.status!=='done'?last.action:'',reason:'',importance:'',action:g?.action||'',minutes:g?.minutes||20,total:g?.total||60,days:g?.days||3,adjustment:'',direction:false}}
+function _A1(){let form=_T1.querySelector('#ff-review-form');if(!form)return;let vals=Object.fromEntries(new FormData(form));_O1={..._O1,...vals,direction:!!form.querySelector('[name=direction]').checked}}
+function _c2(){if(_W1?.running){_W1.elapsed=_H();_W1.running=false}}
+function _S1(thenReview,chooseAnother=false){let f=_a('#ff-finish-form');if(!f.reportValidity())return;let data=new FormData(f),s=_W1;if(!s)return;let rec={goal:s.goal,planned:s.planned,action:s.action,title:s.title,why:s.why,actual:_n1(data.get('actual')),status:data.get('status')||'partial',at:_a2(),note:String(data.get('finishNote')??s.note??'')};_b2.sessions.push(rec);_b2.selected=s.goal;_Y=(rec.status==='done'?'Great work! Action completed.':rec.actual>0?'Good work making time for what matters.':'Good decision to check in and reassess.')+' Session saved in Progress. Your objective stays active.';_W1=null;_Z1();let target=_j2;_h2=false;_j2=null;if(chooseAnother){if(target!==null){_i2(target)}else _o1('objectives')}else if(thenReview){_k(rec);_o1('review')}else _o1('home');_u1()}
+_Q1.addEventListener('click',e=>{
+let b=e.target.closest('button');if(!_l1||_r||!b||!_Q1.contains(b))return;
+if(b.dataset.nav){_Y='';_o1(b.dataset.nav);return}
+let a=b.dataset.action;if(!a)return;
+if(a.startsWith('nav-')){_Y='';_o1(a.slice(4));return}
+if(a==='switch-objective'){_i2();return}
+if(a==='resume-draft'){_N1();return}
+if(a==='new'){_s1(null);return}
+if(a==='edit-current'){_s1(_b2.selected);return}
+if(a==='edit'){_s1(Number(b.dataset.id));return}
+if(a==='select-goal'||a==='select-focus'){if(_W1&&Number(b.dataset.id)!==_W1.goal){_i2(Number(b.dataset.id));return}let g=_b2.goals.find(x=>x.id===Number(b.dataset.id));g.status='active';_b2.selected=g.id;_O1=null;_o1(a==='select-focus'?'focus':'home');_u1();return}
+if(a==='toggle-goal'||a==='complete-goal'){let g=_b2.goals.find(x=>x.id===Number(b.dataset.id));if(_W1&&_W1.goal===g.id){_Y='Finish your current work session first.';_o1('focus');return}_Y1(g,a==='complete-goal'?'Objective completed':'Objective status changed');g.status=a==='complete-goal'?'completed':g.status==='active'?'paused':'active';if(g.status!=='active'&&_b2.selected===g.id){_b2.selected=_e()[0]?.id??null;_O1=null}if(g.status==='active'&&_b2.selected===null)_b2.selected=g.id;if(a==='complete-goal'){_Y='Amazing! You marked an objective complete.';_Z1()}_H1();_u1();return}
+if(a==='suggest'){let input=_T1.querySelector('[name=action]');input.value=b.dataset.text;_F.action=b.dataset.text;_h1();input.focus();return}
+if(a==='preset'){_z1();_F.minutes=Number(b.dataset.minutes);_h1();_H1();return}
+if(a==='assess-back'){_z1();_v1=1;_h1();_H1();return}
+if(a==='pause'){if(_W1.running)_c2();else{_W1.running=true;_W1.started=Date.now()}_H1();_u1();return}
+if(a==='finish'){_h2=false;_j2=null;_c2();_n2='finish';_H1();_u1();return}
+if(a==='save-session'){_S1(false);return}
+if(a==='save-session-switch'){_S1(false,true);return}
+if(a==='dismiss'){Object.defineProperty(_b2.dismissed,b.dataset.reason,{value:_y()[b.dataset.reason],writable:true,enumerable:true,configurable:true});_H1();_u1();return}
+if(a==='dismiss-reminder'){_b2.reminderDismissed[_b2.selected]=_m1(_a2());_C1();_u1();return}
+if(a==='backup'){_E();return}
+if(a==='restore'){_a('#ff-file').click();return}
+if(a==='confirm-restore'){_h();return}
+if(a==='cancel-restore'){_M1=null;_H1();return}
+if(a==='report'){_X();return}
+if(a==='test-encouragement'&&_n2==='settings'){let m=_a('#ff-encouragement-preview');if(m){m.innerHTML='<div class="ff-good"><span class="ff-spark" aria-hidden="true">✦</span> Great work! You are making progress.</div><p class="ff-small">'+(_b2.prefs.animation?'Animation is on (reduced-motion settings may suppress it).':'Animation is off.')+'</p>';_Z1().then(msg=>{if(_n2==='settings'&&m.isConnected!==false)m.innerHTML+='<p class="ff-small">'+_V(msg)+'</p>'})}return}
+if(a==='preview-reminder'&&_n2==='settings'){_G1=true;_C1();return}
+if(a==='hide-reminder-preview'){_G1=false;_C1();return}
+if(a==='open-erase'&&_n2==='settings'){_K1();_R=true;_H1();return}
+if(a==='erase-backup'){_j();return}
+if(a==='erase-without'){_J1('without');return}
+if(a==='cancel-erase'){_K1();_H1();return}
+if(a==='clear'&&_n2==='settings'&&_R){_q();return}
+});
+_Q1.addEventListener('change',e=>{
+if(_r)return;let t=e.target;if(t.id==='ff-file'){_y1(t.files[0]);return}
+if(_n2==='assess'){_z1();_h1();if(t.name==='mode')_H1()}
+if(_n2==='review'&&t.name==='reason'){_A1();_H1()}if(_n2==='review'&&t.name==='actionComplete'){let d=_a('[name=done]'),u=_a('[name=unfinished]'),g=_b1();if(t.checked&&d&&!d.value.trim())d.value=g.action;if(t.checked&&u&&u.value.trim()===g.action)u.value='';if(!t.checked&&d&&d.value.trim()===g.action)d.value='';_A1()}
+if(_n2==='settings'&&t.name==='eraseSaved'){_K=t.checked;_H1();return}
+if(_n2==='settings'&&t.name?.startsWith('erase:')){_V1(t.name,t.checked);return}
+if(_n2==='settings'&&['animation','sound','reminders'].includes(t.name)){_b2.prefs[t.name]=t.checked;_Q1.classList.toggle('ff-animate',_b2.prefs.animation);if(_R){_p();_H1()}_C1();_u1();if(t.name==='sound'&&t.checked)_Z1()}
+});
+_Q1.addEventListener('input',e=>{if(_r)return;if(_n2==='focus'&&_W1&&e.target.name==='returnNote'){_W1.note=e.target.value;_u1()} if(_n2==='review')_A1();if(_n2==='assess'){_z1();_h1()}});
+_Q1.addEventListener('submit',e=>{
+let f=e.target;if(!_Q1.contains(f))return;e.preventDefault();if(_r)return;
+if(f.id==='ff-assess-form'){
+let chooseAnother=e.submitter?.value==='switch';_z1();
+if(_v1===1){if(!_F.title.trim()||!_F.why.trim()||!_F.action.trim()){f.querySelector('.ff-alert').textContent='Please enter an objective, your WHY and one next action.';return}_v1=2;_h1();_H1();return}
+if(!_m(_F.minutes,1)||(_F.mode==='both'&&!_m(_F.total,1))){f.querySelector('.ff-alert').textContent='Choose a positive time commitment.';return}
+if(_W1)_t();let id=_G??_b2.nextId++,previous=_b2.goals.findIndex(g=>g.id===id),g={..._F,id,title:_F.title.trim(),why:_F.why.trim(),action:_F.action.trim(),minutes:_n1(_F.minutes),days:Math.max(1,Math.min(3,Number(_F.days)||3)),total:_n1(_F.total||_F.minutes*_F.days),status:'active'};delete g.checked;if(previous>=0){_Y1(_b2.goals[previous],'Direction or commitment changed')}_L1(g);
+if(previous>=0)_b2.goals[previous]=g;else _b2.goals.push(g);_b2.selected=id;_O1=null;_Y=_G?'Your direction is updated.':'Good start! Your objective is ready.';_F=null;_G=null;_v1=1;delete _b2.pendingDraft;_Z1();_n2=chooseAnother?'objectives':'home';_H1();_u1();return;
+}
+if(f.id==='ff-focus-form'){
+let d=new FormData(f);if(!d.get('confirm')){f.querySelector('.ff-alert').textContent='Confirm your intended action before starting.';return}
+if(_n1(d.get('duration'))<1){f.querySelector('.ff-alert').textContent='Choose at least one minute.';return}
+let g=_b1();_W1={goal:g.id,action:g.action,title:g.title,why:g.why,planned:_n1(d.get('duration')),timed:d.get('timed')!=='no'&&!!d.get('timed'),elapsed:0,started:Date.now(),running:true,note:''};_H1();_u1();return;
+}
+if(f.id==='ff-finish-form'){_S1(!_h2,_h2);return}
+if(f.id==='ff-review-form'){
+_A1();let r=_O1,g=_b1(),reason=r.reason==='Other'?(r.custom?.trim()||'Other'):r.reason;if(!_m(Number(r.minutes),1)||(g.mode==='both'&&!_m(Number(r.total),1))){let a=f.querySelector('.ff-alert');if(a)a.textContent='Choose a positive time commitment.';return}let match=Object.keys(_y()).find(x=>x.toLowerCase()===String(reason).toLowerCase());if(match)reason=match;
+if(_W1&&_W1.goal===g.id)_t();_b2.reviews.push({goal:g.id,title:g.title,why:g.why,done:r.done||'',unfinished:r.unfinished||'',importance:r.importance||'',reason:reason||'',adjustment:r.adjustment||'',planned:_w(g),actual:_k2(g),at:_a2()});_Y1(g,'Review and realignment');
+g.action=r.action?.trim()||g.action;g.minutes=_n1(r.minutes)||g.minutes;g.days=Math.max(1,Math.min(3,Number(r.days)||g.days));if(g.mode==='both')g.total=_n1(r.total);_L1(g);let change=r.direction;_O1=null;_Y='Good decision! You reviewed and realigned.';_Z1();if(change)_s1(g.id);else _o1('home');_u1();return;
+}
+});
+_l();
+let _j1='';
+setInterval(()=>{if(_n2==='focus'&&_W1?.timed){let c=_a('#ff-clock');if(c)c.textContent=_s();let target=_a('#ff-timer-target');if(target){let message=_H()>=_W1.planned*60000?'You reached your intended time. Continue or finish when ready.':'';if(target.textContent!==message)target.textContent=message}}},500);
+setInterval(()=>{if(!_l1)return;_C1();if(_n2==='home'){let g=_b1(),key=g?_P1(g):'';if(_j1!==key){_j1=key;const label=_a('#ff-review-label');if(label)label.textContent=key+' · review anytime'}}},15000);
+document.addEventListener('visibilitychange',()=>{if(_l1&&document.visibilityState==='visible'){_C1()}if(_l1&&document.visibilityState==='hidden'){if(_n2==='assess'){_z1();_h1()}else if(_W1)_u1()}});
+if(location.protocol!=='file:'&&'serviceWorker' in navigator&&window.isSecureContext){navigator.serviceWorker.register('./sw.js').then(reg=>{if(navigator.onLine)reg.update().catch(()=>{});return navigator.serviceWorker.ready}).then(()=>{if(_n2==='settings')_H1()}).catch(()=>{}); }
+})();
+</script>
+</div>
+
+<script>
+
+(() => {
+if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+const _c=document.getElementById('ff-install');
+const _d=document.getElementById('ff-install-dialog');
+const _g=document.getElementById('ff-install-instructions');
+const _e=window.matchMedia('(display-mode: standalone)');
+let _i=null, _f=false, _b=false;
+const _h=()=>_f||_e.matches||navigator.standalone===true;
+const _j=()=>{_c.hidden=_h();};
+const _m=navigator.userAgent;
+const _a=/iPhone|iPad|iPod/.test(_m)||(/Macintosh/.test(_m)&&navigator.maxTouchPoints>1);
+const _k=/Safari/.test(_m)&&!/(Chrome|Chromium|CriOS|Edg|OPR|FxiOS)/.test(_m);
+function _l(){
+_g.textContent=_a
+? 'In Safari, tap Share, then Add to Home Screen and Add. The app icon will appear on your Home Screen.'
+: _k&&/Macintosh/.test(_m)
+? 'In Safari on macOS Sonoma 14 or later, choose File > Add to Dock, then Add. The app icon will appear in your Dock. On older macOS, use Chrome or Edge.'
+: 'Use your browser’s Install app option in the address bar or browser menu. In Chrome, choose Menu > Cast, save, and share > Install page as app. Your browser will add the app to your computer’s launcher.';
+if(!_d.open)_d.showModal();
+}
+window.addEventListener('beforeinstallprompt',event=>{
+event.preventDefault();_i=event;_j();
+});
+window.addEventListener('appinstalled',()=>{_f=true;_i=null;_j();if(_d.open)_d.close();});
+_e.addEventListener?.('change',_j);
+_c.addEventListener('click',async()=>{
+if(_b||_h())return;
+if(!_i){_l();return;}
+const event=_i;_i=null;_b=true;_c.disabled=true;
+try {
+await event.prompt();
+const choice=await event.userChoice;
+if(choice?.outcome==='accepted'){_f=true;_j();}
+} catch {_l();}
+finally {_b=false;_c.disabled=false;}
+});
+document.getElementById('ff-install-close').addEventListener('click',()=>_d.close());
+_j();
+})();
+</script>
+</body></html>
